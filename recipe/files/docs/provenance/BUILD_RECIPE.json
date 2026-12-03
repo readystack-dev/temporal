@@ -1,7 +1,7 @@
 {
   "schema": "kitforge.build_recipe.v1",
   "slug": "temporal",
-  "image": "readystack/temporal:v1.32.2-CE-ubuntu24.04-r5",
+  "image": "readystack/temporal:v1.32.2-CE-ubuntu24.04-r6",
   "build_method": "source-rebuild-go",
   "source": {
     "repo": "https://github.com/temporalio/temporal",
@@ -23,8 +23,8 @@
     },
     "_build_env_note": "GOFLAGS=-buildvcs=false is MANDATORY here, not precautionary. cmd/server/main.go reads build.InfoData.GitRevision/GitTime/GitModified out of debug.ReadBuildInfo() VCS stamps; with .git in the build context Go stamps the commit and a dirty flag into the binary and bit-for-bit dies, and with .git present but git absent from the builder `go build` hard-errors instead. GOTOOLCHAIN=local because go.mod says `go 1.26.8` with no toolchain line \u2014 any builder below that would try to auto-download a toolchain, which is impossible under --network=none and fails with a confusing message. Builder is pinned to exactly 1.26.8 so it never needs to.",
     "vendor_build": null,
-    "source_date_epoch": 1795164612,
-    "source_date_epoch_provenance": "the time release v1.32.2-CE-ubuntu24.04-r5 was cut (2026-11-20T08:50:12Z), by scripts/retarget.py --rev-bump: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 6d085822273f, dated 2026-10-31T04:34:34Z (source.commit_epoch).",
+    "source_date_epoch": 1796194314,
+    "source_date_epoch_provenance": "the time release v1.32.2-CE-ubuntu24.04-r6 was cut (2026-12-02T06:51:54Z), by scripts/retarget.py --rev-bump: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 6d085822273f, dated 2026-10-31T04:34:34Z (source.commit_epoch).",
     "_version_note": "v1.32.0 is the LATEST temporal GA (queue-latest-version policy, owner 2026-06-25); confirmed in-tree at common/headers/version_checker.go ServerVersion = \"1.32.0\". CAREFUL WHEN RETARGETING: v1.31.3 and v1.30.7 were published LATER by date but are LTS-line backports, i.e. older by semver \u2014 the same false-positive shape as the prometheus LTS backport in the grafana VEX work. Also ignore tags suffixed -<n>.<n> (e.g. v1.32.0-163.5); those are internal build tags, not releases.",
     "offline_rebuild_timeout_s": 10800,
     "_timeout_note": "The vendored tree is ~300 modules including the whole aws-sdk-go-v2, google.golang.org/api, the OTel stack and modernc.org/sqlite+libc (machine-translated C-to-Go, enormous), on top of 2839 first-party .go files. That is squarely the shape that false-FAILed qdrant when G8 \u00a76.2's outer timeout capped the offline COMPILE; budget 3h rather than discover it at the gate.",
