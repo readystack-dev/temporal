@@ -1,5 +1,11 @@
 {
-  "apt_refresh": [],
+  "apt_refresh": [
+    {
+      "min_version": "2.39-0ubuntu8.13",
+      "package": "libc6",
+      "reason": "CVE-2026-100290, CVE-2026-115819, CVE-2026-121758, CVE-2026-124024 \u2026: libc6 2.39-0ubuntu8.12 -> 2.39-0ubuntu8.13"
+    }
+  ],
   "binaries_from_component_images": [],
   "binaries_from_source": [
     {
@@ -37,7 +43,7 @@
     }
   ],
   "build_method": "source-rebuild-go",
-  "chain_id": 1411,
+  "chain_id": 1587,
   "dep_bumps": [
     {
       "module": "golang.org/x/crypto",
@@ -73,13 +79,13 @@
   "expected_residuals": [],
   "images": [
     {
-      "digest": "sha256:dc40a13b61304647ed7e5d581d246b86413dfc29d63c6d018310feb93cd98fc0",
-      "ref": "golang:1.26.11-bookworm",
+      "digest": "sha256:3b99e9aac875be108f84977411858dff8155b1ee26f154a4c025139f7b3353ff",
+      "ref": "golang:1.26.12-bookworm",
       "role": "builder"
     },
     {
-      "digest": "sha256:dc40a13b61304647ed7e5d581d246b86413dfc29d63c6d018310feb93cd98fc0",
-      "ref": "golang:1.26.11-bookworm",
+      "digest": "sha256:3b99e9aac875be108f84977411858dff8155b1ee26f154a4c025139f7b3353ff",
+      "ref": "golang:1.26.12-bookworm",
       "role": "offline_builder"
     },
     {
@@ -115,7 +121,7 @@
       "GOTOOLCHAIN": "local",
       "GOWORK": "off"
     },
-    "builder_image": "golang:1.26.11-bookworm",
+    "builder_image": "golang:1.26.12-bookworm",
     "commit": "6d085822273f4336796e6959c73ab1d14a23eb77",
     "commit_epoch": 1793421274,
     "git_sha": "d94e34a",
@@ -126,9 +132,9 @@
     "ref": "v1.32.2",
     "repo": "https://github.com/temporalio/temporal",
     "runtime_packages_note": "curl is REQUIRED, not cosmetic \u2014 both the health probe and the namespace bootstrap in runtime_scaffold go over HTTP. From r2 (runtime_base) runtime_packages is not read: both go through rs-probe (the -X/-T form, runtime_base.rs_probe_sigv4).",
-    "source_date_epoch": 1796194314,
+    "source_date_epoch": 1796972612,
     "source_date_epoch_basis": "release-cut",
-    "source_date_epoch_provenance": "the time release v1.32.2-CE-ubuntu24.04-r6 was cut (2026-12-02T06:51:54Z), by scripts/retarget.py --rev-bump: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 6d085822273f, dated 2026-10-31T04:34:34Z (source.commit_epoch).",
+    "source_date_epoch_provenance": "the time release v1.32.2-CE-ubuntu24.04-r7 was cut (2026-12-11T07:03:32Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 6d085822273f, dated 2026-10-31T04:34:34Z (source.commit_epoch).",
     "vendor_build": null
   },
   "version": "v1.32.2"

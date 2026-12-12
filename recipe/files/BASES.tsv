@@ -1,2 +1,2 @@
-golang:1.26.11-bookworm@sha256:dc40a13b61304647ed7e5d581d246b86413dfc29d63c6d018310feb93cd98fc0	bases/golang_1.26.11-bookworm_dc40a13b6130.oci
+golang:1.26.12-bookworm@sha256:3b99e9aac875be108f84977411858dff8155b1ee26f154a4c025139f7b3353ff	bases/golang_1.26.12-bookworm_3b99e9aac875.oci
 ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2	bases/ubuntu_24.04_261d8cb462e9.oci
