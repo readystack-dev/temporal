@@ -43,7 +43,7 @@
     }
   ],
   "build_method": "source-rebuild-go",
-  "chain_id": 1587,
+  "chain_id": 1644,
   "dep_bumps": [
     {
       "module": "golang.org/x/crypto",
@@ -57,8 +57,8 @@
     },
     {
       "module": "golang.org/x/net",
-      "to": "v0.62.0",
-      "why": "verdict: golang.org/x/net None -> v0.62.0 (was v0.60.0)"
+      "to": "v0.64.0",
+      "why": "GO-2026-7051, GO-2026-7052: golang.org/x/net v0.62.0 -> 0.64.0 (was v0.62.0)"
     },
     {
       "module": "github.com/klauspost/compress",
@@ -79,8 +79,8 @@
   "expected_residuals": [],
   "images": [
     {
-      "digest": "sha256:3b99e9aac875be108f84977411858dff8155b1ee26f154a4c025139f7b3353ff",
-      "ref": "golang:1.26.12-bookworm",
+      "digest": "sha256:d4287285014a0f2664e06158c254c19ac707abbdc2120e66cf6a5b6b6d29ed8f",
+      "ref": "golang:1.27.5-bookworm",
       "role": "builder"
     },
     {
@@ -89,7 +89,7 @@
       "role": "offline_builder"
     },
     {
-      "digest": "sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2",
+      "digest": "sha256:71ce974fca8456629225ce15108a7d8907a5a24da3afc1d45936d043dbf0d8eb",
       "ref": "ubuntu:24.04",
       "role": "base"
     }
@@ -121,7 +121,7 @@
       "GOTOOLCHAIN": "local",
       "GOWORK": "off"
     },
-    "builder_image": "golang:1.26.12-bookworm",
+    "builder_image": "golang:1.27.5-bookworm",
     "commit": "6d085822273f4336796e6959c73ab1d14a23eb77",
     "commit_epoch": 1793421274,
     "git_sha": "d94e34a",
@@ -132,9 +132,9 @@
     "ref": "v1.32.2",
     "repo": "https://github.com/temporalio/temporal",
     "runtime_packages_note": "curl is REQUIRED, not cosmetic \u2014 both the health probe and the namespace bootstrap in runtime_scaffold go over HTTP. From r2 (runtime_base) runtime_packages is not read: both go through rs-probe (the -X/-T form, runtime_base.rs_probe_sigv4).",
-    "source_date_epoch": 1796972612,
+    "source_date_epoch": 1797415666,
     "source_date_epoch_basis": "release-cut",
-    "source_date_epoch_provenance": "the time release v1.32.2-CE-ubuntu24.04-r7 was cut (2026-12-11T07:03:32Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 6d085822273f, dated 2026-10-31T04:34:34Z (source.commit_epoch).",
+    "source_date_epoch_provenance": "the time release v1.32.2-CE-ubuntu24.04-r8 was cut (2026-12-16T10:07:46Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 6d085822273f, dated 2026-10-31T04:34:34Z (source.commit_epoch).",
     "vendor_build": null
   },
   "version": "v1.32.2"

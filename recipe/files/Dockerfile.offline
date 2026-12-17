@@ -1,33 +1,33 @@
 # GENERATED L-009 hermetic build (--network=none, SBOM+SLSA-attestation-producing).
 # Pinned bases from BASE_IMAGE_DIGESTS.lock; vendored Go tree + debs from Dockerfile.vendor.
-FROM golang:1.26.12-bookworm@sha256:3b99e9aac875be108f84977411858dff8155b1ee26f154a4c025139f7b3353ff AS build_temporal-server
+FROM golang:1.27.5-bookworm@sha256:d4287285014a0f2664e06158c254c19ac707abbdc2120e66cf6a5b6b6d29ed8f AS build_temporal-server
 WORKDIR /src
 COPY vendored/temporal-src/ .
-ENV CGO_ENABLED=0 GOTOOLCHAIN=local GOWORK=off GOFLAGS="-mod=vendor -buildvcs=false" GOPROXY=off SOURCE_DATE_EPOCH=1796972612
+ENV CGO_ENABLED=0 GOTOOLCHAIN=local GOWORK=off GOFLAGS="-mod=vendor -buildvcs=false" GOPROXY=off SOURCE_DATE_EPOCH=1797415666
 RUN go build -trimpath -tags "disable_grpc_modules" -ldflags='-s -w' -o /temporal-server ./cmd/server && /temporal-server --version && \
     { readelf -lW /temporal-server | sed -n 's/.*Requesting program interpreter: \(.*\)]$/\1/p'; readelf -dW /temporal-server | sed -n 's/.*Shared library: \[\(.*\)\]$/\1/p'; } > /temporal-server.needs
-FROM golang:1.26.12-bookworm@sha256:3b99e9aac875be108f84977411858dff8155b1ee26f154a4c025139f7b3353ff AS build_temporal-sql-tool
+FROM golang:1.27.5-bookworm@sha256:d4287285014a0f2664e06158c254c19ac707abbdc2120e66cf6a5b6b6d29ed8f AS build_temporal-sql-tool
 WORKDIR /src
 COPY vendored/temporal-src/ .
-ENV CGO_ENABLED=0 GOTOOLCHAIN=local GOWORK=off GOFLAGS="-mod=vendor -buildvcs=false" GOPROXY=off SOURCE_DATE_EPOCH=1796972612
+ENV CGO_ENABLED=0 GOTOOLCHAIN=local GOWORK=off GOFLAGS="-mod=vendor -buildvcs=false" GOPROXY=off SOURCE_DATE_EPOCH=1797415666
 RUN go build -trimpath -tags "disable_grpc_modules" -ldflags='-s -w' -o /temporal-sql-tool ./cmd/tools/sql && /temporal-sql-tool --version && \
     { readelf -lW /temporal-sql-tool | sed -n 's/.*Requesting program interpreter: \(.*\)]$/\1/p'; readelf -dW /temporal-sql-tool | sed -n 's/.*Shared library: \[\(.*\)\]$/\1/p'; } > /temporal-sql-tool.needs
-FROM golang:1.26.12-bookworm@sha256:3b99e9aac875be108f84977411858dff8155b1ee26f154a4c025139f7b3353ff AS build_tdbg
+FROM golang:1.27.5-bookworm@sha256:d4287285014a0f2664e06158c254c19ac707abbdc2120e66cf6a5b6b6d29ed8f AS build_tdbg
 WORKDIR /src
 COPY vendored/temporal-src/ .
-ENV CGO_ENABLED=0 GOTOOLCHAIN=local GOWORK=off GOFLAGS="-mod=vendor -buildvcs=false" GOPROXY=off SOURCE_DATE_EPOCH=1796972612
+ENV CGO_ENABLED=0 GOTOOLCHAIN=local GOWORK=off GOFLAGS="-mod=vendor -buildvcs=false" GOPROXY=off SOURCE_DATE_EPOCH=1797415666
 RUN go build -trimpath -tags "disable_grpc_modules" -ldflags='-s -w' -o /tdbg ./cmd/tools/tdbg && /tdbg --version && \
     { readelf -lW /tdbg | sed -n 's/.*Requesting program interpreter: \(.*\)]$/\1/p'; readelf -dW /tdbg | sed -n 's/.*Shared library: \[\(.*\)\]$/\1/p'; } > /tdbg.needs
 # rs-probe: the HEALTHCHECK helper (standard library only, from the kit's rs-probe.go)
-FROM golang:1.26.12-bookworm@sha256:3b99e9aac875be108f84977411858dff8155b1ee26f154a4c025139f7b3353ff AS build_rs_probe
+FROM golang:1.27.5-bookworm@sha256:d4287285014a0f2664e06158c254c19ac707abbdc2120e66cf6a5b6b6d29ed8f AS build_rs_probe
 WORKDIR /probe
 COPY rs-probe.go main.go
 COPY rs-probe.mod go.mod
-ENV CGO_ENABLED=0 GOTOOLCHAIN=local GOFLAGS="-buildvcs=false" GOPROXY=off SOURCE_DATE_EPOCH=1796972612
+ENV CGO_ENABLED=0 GOTOOLCHAIN=local GOFLAGS="-buildvcs=false" GOPROXY=off SOURCE_DATE_EPOCH=1797415666
 RUN go build -trimpath -ldflags='-s -w' -o /rs-probe .
 # the chiselled rootfs (vendored/chisel, cut by Dockerfile.vendor), the service user, the binaries
-FROM ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2 AS rootfs
-ARG SOURCE_DATE_EPOCH=1796972612
+FROM ubuntu:24.04@sha256:71ce974fca8456629225ce15108a7d8907a5a24da3afc1d45936d043dbf0d8eb AS rootfs
+ARG SOURCE_DATE_EPOCH=1797415666
 ADD vendored/chisel/rootfs.tar /rootfs/
 RUN printf 'temporal:x:1000:1000::/etc/temporal:/bin/sh\n' >> /rootfs/etc/passwd && printf 'temporal:x:1000:\n' >> /rootfs/etc/group && \
     mkdir -p /rootfs/etc/temporal /rootfs/var/lib/temporal && chown -R 1000:1000 /rootfs/etc/temporal /rootfs/var/lib/temporal
@@ -55,11 +55,11 @@ RUN --mount=type=bind,source=vendored/chisel,target=/chisel set -eu; \
       { echo "/var/lib/dpkg/status does not list every package of vendored/chisel/packages.tsv" >&2; exit 1; }; \
     rm -rf /rootfs/var/log/dpkg.log /rootfs/var/log/alternatives.log /rootfs/var/log/apt /rootfs/var/cache/ldconfig/aux-cache /rootfs/var/cache/fontconfig
 FROM scratch
-ARG SOURCE_DATE_EPOCH=1796972612
+ARG SOURCE_DATE_EPOCH=1797415666
 COPY --from=rootfs /rootfs/ /
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin DB=sqlite SQLITE_SETUP=true SQLITE_MODE=rwc NUM_HISTORY_SHARDS=4 BIND_ON_IP=0.0.0.0 TEMPORAL_ADDRESS=127.0.0.1:7233 DBNAME=/var/lib/temporal/temporal.db VISIBILITY_DBNAME=/var/lib/temporal/temporal_visibility.db
 LABEL org.opencontainers.image.title="Temporal"
-LABEL org.opencontainers.image.version="v1.32.2-CE-ubuntu24.04-r7"
+LABEL org.opencontainers.image.version="v1.32.2-CE-ubuntu24.04-r8"
 LABEL org.opencontainers.image.licenses="MIT"
 LABEL org.opencontainers.image.source="https://github.com/readystack-dev/temporal"
 LABEL org.opencontainers.image.vendor="ReadyStack.dev"

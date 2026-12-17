@@ -1,6 +1,6 @@
-image_manifest_digest=sha256:3f4443484b3c00be728ef31d9b8614dcf996b97a1045ed34fa1756f957bf905f
-config_digest=sha256:2311823b1d8fbee9232a9d7782e145c8a325db1926389647c5032c18e99d7a91
-tag=readystack/temporal:v1.32.2-CE-ubuntu24.04-r7
+image_manifest_digest=sha256:c30e66b9c890147243027c57fcc418eb42c82663d34bf5ed532848623bedb9e2
+config_digest=sha256:c19ebce38bf7d4b13571e373beb70f1706eb5a93b0fffa8a0a5d54d804312795
+tag=readystack/temporal:v1.32.2-CE-ubuntu24.04-r8
 probe_port=7243
 probe_path=/api/v1/namespaces
 probe_timeout=180

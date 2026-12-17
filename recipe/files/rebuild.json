@@ -1,14 +1,14 @@
 {
   "bases": [
     {
-      "digest": "sha256:e3f6547f673c938b5f12db74f18a76c619f4c424cdd2939a56fd8b49d18e169c",
-      "layout": "bases/golang_1.26.12-bookworm_3b99e9aac875.oci",
-      "ref": "golang:1.26.12-bookworm@sha256:3b99e9aac875be108f84977411858dff8155b1ee26f154a4c025139f7b3353ff"
+      "digest": "sha256:98a349c745bacbe5a9d82c4bdf1547eae9ce476a7e40a950b9b3fde86dc958f4",
+      "layout": "bases/golang_1.27.5-bookworm_d4287285014a.oci",
+      "ref": "golang:1.27.5-bookworm@sha256:d4287285014a0f2664e06158c254c19ac707abbdc2120e66cf6a5b6b6d29ed8f"
     },
     {
-      "digest": "sha256:b7521181b30c566b297c6b60a0a59124213353c05552c67c76285ffef2866486",
-      "layout": "bases/ubuntu_24.04_261d8cb462e9.oci",
-      "ref": "ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2"
+      "digest": "sha256:2cdbdced2e493da98397988c0b9d4da21e8d4e4294a9bda51ee17d2df95e246a",
+      "layout": "bases/ubuntu_24.04_71ce974fca84.oci",
+      "ref": "ubuntu:24.04@sha256:71ce974fca8456629225ce15108a7d8907a5a24da3afc1d45936d043dbf0d8eb"
     }
   ],
   "engine": {
@@ -21,8 +21,8 @@
     "context": ".",
     "dockerfile": "Dockerfile.offline.pinned",
     "mtime_policy": "clamp",
-    "source_date_epoch": 1796972612,
-    "tree_hash": "sha256:b664b5f556f76adbd0e97804e4dd7adc4587f57afcf0707670c0e3431a748e26"
+    "source_date_epoch": 1797415666,
+    "tree_hash": "sha256:0659e22c45f141a28350fcd91a0a6301028fa8d07f819858c182ec33c7cff02e"
   },
   "probe": {
     "http_path": "/api/v1/namespaces",
@@ -31,8 +31,8 @@
   },
   "schema": "readystack-rebuild-bundle/v0.1",
   "subject": {
-    "config_digest": "sha256:2311823b1d8fbee9232a9d7782e145c8a325db1926389647c5032c18e99d7a91",
-    "image_manifest_digest": "sha256:3f4443484b3c00be728ef31d9b8614dcf996b97a1045ed34fa1756f957bf905f",
-    "name": "docker.io/readystack/temporal:v1.32.2-CE-ubuntu24.04-r7"
+    "config_digest": "sha256:c19ebce38bf7d4b13571e373beb70f1706eb5a93b0fffa8a0a5d54d804312795",
+    "image_manifest_digest": "sha256:c30e66b9c890147243027c57fcc418eb42c82663d34bf5ed532848623bedb9e2",
+    "name": "docker.io/readystack/temporal:v1.32.2-CE-ubuntu24.04-r8"
   }
 }
