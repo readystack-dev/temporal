@@ -2,8 +2,8 @@
   "schema": "kitforge.custody_inputs.v1",
   "slug": "temporal",
   "repo": "https://github.com/temporalio/temporal",
-  "ref": "v1.32.2",
-  "commit": "6d085822273f4336796e6959c73ab1d14a23eb77",
+  "ref": "v1.33.0",
+  "commit": "27a8c6b8ba594e23f2664f08d59dc4c5255c8c5b",
   "edition": "CE",
   "ce_audit": {
     "ce_only": true,
