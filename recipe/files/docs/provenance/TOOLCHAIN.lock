@@ -4,6 +4,16 @@
       "min_version": "2.39-0ubuntu8.14",
       "package": "libc6",
       "reason": "CVE-2026-146837, UBUNTU-CVE-2026-146837, UBUNTU-CVE-2026-146838, UBUNTU-CVE-2026-148716 \u2026: libc6 2.39-0ubuntu8.13 -> 2.39-0ubuntu8.14"
+    },
+    {
+      "min_version": "3.45.1-1ubuntu2.15",
+      "package": "libsqlite3-0",
+      "reason": "USN-9927-1: libsqlite3-0 3.45.1-1ubuntu2.12 -> 3.45.1-1ubuntu2.15"
+    },
+    {
+      "min_version": "3.45.1-1ubuntu2.15",
+      "package": "sqlite3",
+      "reason": "USN-9927-1: sqlite3 3.45.1-1ubuntu2.12 -> 3.45.1-1ubuntu2.15"
     }
   ],
   "binaries_from_component_images": [],
@@ -43,7 +53,7 @@
     }
   ],
   "build_method": "source-rebuild-go",
-  "chain_id": 1803,
+  "chain_id": 1817,
   "dep_bumps": [
     {
       "module": "golang.org/x/crypto",
@@ -132,9 +142,9 @@
     "ref": "v1.33.0",
     "repo": "https://github.com/temporalio/temporal",
     "runtime_packages_note": "curl is REQUIRED, not cosmetic \u2014 both the health probe and the namespace bootstrap in runtime_scaffold go over HTTP. From r2 (runtime_base) runtime_packages is not read: both go through rs-probe (the -X/-T form, runtime_base.rs_probe_sigv4).",
-    "source_date_epoch": 1798253551,
+    "source_date_epoch": 1798596575,
     "source_date_epoch_basis": "release-cut",
-    "source_date_epoch_provenance": "the time release v1.33.0-CE-ubuntu24.04-r1 was cut (2026-12-26T02:52:31Z), by scripts/retarget.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 27a8c6b8ba59, dated 2026-12-17T08:41:54Z (source.commit_epoch).",
+    "source_date_epoch_provenance": "the time release v1.33.0-CE-ubuntu24.04-r2 was cut (2026-12-30T02:09:35Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 27a8c6b8ba59, dated 2026-12-17T08:41:54Z (source.commit_epoch).",
     "vendor_build": null
   },
   "version": "v1.33.0"

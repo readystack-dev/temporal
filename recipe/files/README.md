@@ -1,6 +1,6 @@
-# Build kit for `readystack/temporal:v1.33.0-CE-ubuntu24.04-r1`
+# Build kit for `readystack/temporal:v1.33.0-CE-ubuntu24.04-r2`
 
-This archive rebuilds the linux/amd64 image `readystack/temporal:v1.33.0-CE-ubuntu24.04-r1` from its own contents, with the network off, and checks the result against the image digest ReadyStack published, `sha256:2bd1f08cba4a9b21973631af036167c3648b383aad4c07aed9ef270bc40a96c8` (also in `TARGET_DIGEST.txt`). It holds everything the build needs, not the image itself.
+This archive rebuilds the linux/amd64 image `readystack/temporal:v1.33.0-CE-ubuntu24.04-r2` from its own contents, with the network off, and checks the result against the image digest ReadyStack published, `sha256:add022251ffae3865f083ee44faeb1befc3a9c84334194b750fb20f74a6eab78` (also in `TARGET_DIGEST.txt`). It holds everything the build needs, not the image itself.
 
 Every release of this kit, its recipe and its defect issues are published at https://github.com/readystack-dev/temporal; the product page is https://readystack.dev/products/temporal.
 
@@ -9,8 +9,8 @@ Every release of this kit, its recipe and its defect issues are published at htt
 You need linux/amd64 Docker with `buildx` 0.30 or later, `jq` and `tar` (docs/REBUILD.md lists the rest, if any, and the hardware ReadyStack used).
 
 ```
-tar -xpzf ReadyStack-temporal-v1.33.0-CE-ubuntu24.04-r1.tar.gz    # -p keeps each file's mode
-cd v1.33.0-CE-ubuntu24.04-r1
+tar -xpzf ReadyStack-temporal-v1.33.0-CE-ubuntu24.04-r2.tar.gz    # -p keeps each file's mode
+cd v1.33.0-CE-ubuntu24.04-r2
 ./BUILD_OFFLINE.sh            # builds with the network off, from this archive alone
 ./VERIFY_OFFLINE.sh           # compares the rebuilt digest with the published one, then checks the image
 ```
@@ -25,8 +25,8 @@ ReadyStack signs this archive's `rebuild.json` with its release key once the fin
 
 ```
 curl -fsSLo ../cosign.pub https://readystack.dev/keys/cosign.pub
-curl -fsSLo ../ReadyStack-temporal-v1.33.0-CE-ubuntu24.04-r1.rebuild.json.sigstore https://readystack.dev/api/kit/temporal/v1.33.0-CE-ubuntu24.04-r1/files/ReadyStack-temporal-v1.33.0-CE-ubuntu24.04-r1.rebuild.json.sigstore
-python3 docs/rebuild-bundle/rebuild_bundle.py validate . --key ../cosign.pub --signature ../ReadyStack-temporal-v1.33.0-CE-ubuntu24.04-r1.rebuild.json.sigstore
+curl -fsSLo ../ReadyStack-temporal-v1.33.0-CE-ubuntu24.04-r2.rebuild.json.sigstore https://readystack.dev/api/kit/temporal/v1.33.0-CE-ubuntu24.04-r2/files/ReadyStack-temporal-v1.33.0-CE-ubuntu24.04-r2.rebuild.json.sigstore
+python3 docs/rebuild-bundle/rebuild_bundle.py validate . --key ../cosign.pub --signature ../ReadyStack-temporal-v1.33.0-CE-ubuntu24.04-r2.rebuild.json.sigstore
 ```
 
 `validate` needs Python 3 and cosign. Without building anything it checks the signature over `rebuild.json`, every file's checksum, the tree hash over every file's path, mode and content, each base image layout's digest and the builder archive. `verify`, with the same arguments, also rebuilds with the builder's network egress blocked and exits 0 only when the rebuilt digest is the published one (docs/REBUILD.md).
